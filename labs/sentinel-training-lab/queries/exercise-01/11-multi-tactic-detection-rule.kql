@@ -1,0 +1,25 @@
+// Exercise 1, Step 8 — Query saved in the hourly custom detection rule.
+// The explicit ago(1004h) historical-hunt filter was removed from the scheduled rule.
+// The rule wizard was configured for an hourly frequency and a 4-hour lookback.
+CrowdStrikeAlerts
+| where SeverityName in ("Critical", "High")
+| extend DeviceName = tostring(split(DisplayName, " on ")[-1])
+| summarize
+    TacticCount = dcount(Tactic),
+    Tactics = make_set(Tactic),
+    AlertNames = make_set(Name, 10),
+    AlertCount = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by DeviceName, AgentId
+| where TacticCount >= 3
+| project
+    TimeGenerated = FirstSeen,
+    DeviceName,
+    TacticCount,
+    Tactics,
+    AlertNames,
+    AlertCount,
+    FirstSeen,
+    LastSeen,
+    ReportId = tostring(hash_sha256(strcat(DeviceName, tostring(FirstSeen))))

@@ -1,0 +1,4 @@
+// Exercise 1, Step 2.1 — Summarize CrowdStrike alerts by name, severity, and tactic.
+CrowdStrikeAlerts
+| summarize AlertCount = count() by Name, SeverityName, Tactic
+| sort by AlertCount desc

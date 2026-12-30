@@ -1,0 +1,9 @@
+// Exercise 1, Step 4.2 — Hunt failed Okta authentication events by user.
+OktaV2_CL
+| where OriginalOutcomeResult == "FAILURE"
+| summarize
+    FailedAttempts = count(),
+    DistinctIPs = dcount(SrcIpAddr),
+    Countries = make_set(SrcGeoCountry)
+    by ActorUsername
+| sort by FailedAttempts desc

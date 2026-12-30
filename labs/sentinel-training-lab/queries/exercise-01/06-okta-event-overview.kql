@@ -1,0 +1,4 @@
+// Exercise 1, Step 4.1 — Summarize Okta event types and outcomes.
+OktaV2_CL
+| summarize EventCount = count() by EventOriginalType, OriginalOutcomeResult
+| sort by EventCount desc

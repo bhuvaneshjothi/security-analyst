@@ -1,0 +1,5 @@
+// Exercise 1, Step 5.1 — Summarize the most common AWS CloudTrail operations.
+AWSCloudTrail
+| summarize EventCount = count() by EventName, EventSource
+| sort by EventCount desc
+| take 15

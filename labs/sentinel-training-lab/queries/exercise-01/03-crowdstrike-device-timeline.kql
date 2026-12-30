@@ -1,0 +1,11 @@
+// Exercise 1, Step 2.2 — Aggregate CrowdStrike alerts by endpoint.
+// In the lab, the Advanced Hunting time selector was set to Last 90 days.
+CrowdStrikeAlerts
+| extend DeviceName = tostring(split(DisplayName, " on ")[-1])
+| summarize
+    AlertCount = count(),
+    Tactics = make_set(Tactic),
+    FirstAlert = min(TimeGenerated),
+    LastAlert = max(TimeGenerated)
+    by DeviceName
+| sort by AlertCount desc

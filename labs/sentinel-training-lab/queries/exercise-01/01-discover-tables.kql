@@ -1,0 +1,4 @@
+// Exercise 1, Step 1 — Discover tables with event data.
+search *
+| summarize EventCount = count() by $table
+| sort by EventCount desc

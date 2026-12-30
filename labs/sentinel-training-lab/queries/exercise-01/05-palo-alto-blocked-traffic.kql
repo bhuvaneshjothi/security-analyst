@@ -1,0 +1,10 @@
+// Exercise 1, Step 3.2 — Find source IPs generating blocked/rejected firewall events.
+CommonSecurityLog
+| where DeviceVendor == "Palo Alto Networks"
+| where Activity in ("drop", "deny", "reset-both")
+| summarize
+    BlockedConnections = count(),
+    TargetedPorts = dcount(DestinationPort)
+    by SourceIP
+| sort by BlockedConnections desc
+| take 10

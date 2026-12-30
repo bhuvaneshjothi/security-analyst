@@ -1,4 +1,4 @@
-# Microsoft Sentinel Training Lab: Setup Notes for Beginners
+# Microsoft Sentinel Training Lab: Setup Notes
 
 ## Status
 
